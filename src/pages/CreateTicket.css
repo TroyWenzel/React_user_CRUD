@@ -1,0 +1,312 @@
+/* CreateTicket.css */
+
+.create-ticket-page {
+    min-height: 100vh;
+    background: var(--bg-secondary);
+    transition: background-color 0.3s ease;
+}
+
+.create-ticket-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.create-ticket-container h1 {
+    font-size: 2.8rem;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 40px;
+    font-weight: 700;
+}
+
+.ticket-form {
+    background: var(--bg-primary);
+    border-radius: 16px;
+    box-shadow: 0 8px 32px var(--shadow-color);
+    padding: 45px;
+    border: 2px solid var(--border-light);
+    transition: all 0.3s ease;
+}
+
+.form-section {
+    margin-bottom: 45px;
+    padding-bottom: 35px;
+    border-bottom: 2px solid var(--border-light);
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.form-section h2 {
+    font-size: 1.6rem;
+    color: var(--text-primary);
+    margin-bottom: 25px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.form-section h2::before {
+    content: '';
+    width: 4px;
+    height: 28px;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    border-radius: 2px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    padding: 14px 18px;
+    border: 2px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: all 0.3s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.15);
+    background-color: var(--bg-primary);
+}
+
+.form-group input.error,
+.form-group select.error,
+.form-group textarea.error {
+    border-color: var(--error);
+}
+
+.form-group input.error:focus,
+.form-group select.error:focus,
+.form-group textarea.error:focus {
+    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.15);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+    opacity: 0.7;
+}
+
+.error-message {
+    color: var(--error);
+    font-size: 0.85rem;
+    margin-top: 8px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.error-message::before {
+    content: '⚠ ';
+    font-size: 1rem;
+}
+
+.form-actions {
+    display: flex;
+    gap: 20px;
+    justify-content: flex-end;
+    margin-top: 40px;
+    padding-top: 35px;
+    border-top: 2px solid var(--border-light);
+}
+
+.btn-cancel,
+.btn-submit {
+    padding: 16px 36px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    min-width: 140px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.btn-cancel {
+    background: var(--bg-secondary);
+    color: var(--text-secondary);
+    border: 2px solid var(--border-color);
+}
+
+.btn-cancel:hover {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    border-color: var(--text-secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px var(--shadow-color);
+}
+
+.btn-submit {
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    color: var(--text-inverse);
+}
+
+.btn-submit:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--accent-hover) 0%, var(--accent-primary) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-submit:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Priority Select Styling */
+.form-group select[name="priority"] {
+    font-weight: 600;
+}
+
+.form-group select[name="priority"] option {
+    padding: 10px;
+}
+
+/* Year Select Styling */
+.form-group select[name="vehicle_year"] {
+    font-weight: 600;
+}
+
+/* Success State */
+.form-success {
+    background: var(--success);
+    color: var(--text-inverse);
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 25px;
+    text-align: center;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .create-ticket-container {
+        padding: 25px 15px;
+    }
+    
+    .create-ticket-container h1 {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+    }
+    
+    .ticket-form {
+        padding: 30px 20px;
+    }
+    
+    .form-section {
+        margin-bottom: 35px;
+        padding-bottom: 25px;
+    }
+    
+    .form-section h2 {
+        font-size: 1.4rem;
+    }
+    
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .form-actions {
+        flex-direction: column-reverse;
+        gap: 12px;
+    }
+    
+    .btn-cancel,
+    .btn-submit {
+        width: 100%;
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .create-ticket-container {
+        padding: 20px 10px;
+    }
+    
+    .create-ticket-container h1 {
+        font-size: 1.9rem;
+    }
+    
+    .ticket-form {
+        padding: 25px 15px;
+    }
+    
+    .form-section h2 {
+        font-size: 1.3rem;
+    }
+    
+    .form-group label {
+        font-size: 0.85rem;
+    }
+    
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 12px 14px;
+        font-size: 0.95rem;
+    }
+    
+    .btn-cancel,
+    .btn-submit {
+        padding: 14px 28px;
+        font-size: 0.95rem;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .form-actions {
+        display: none;
+    }
+    
+    .ticket-form {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+}

@@ -1,0 +1,120 @@
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* CSS Variables for Light Mode */
+:root {
+    /* Core Darks (Foundation) */
+    --midnight-charcoal: #0F172A;
+    --graphite-slate: #1E293B;
+    
+    /* Neutral Lights (Balance & Readability) */
+    --soft-fog: #E5E7EB;
+    --pearl-white: #F9FAFB;
+    
+    /* Accent Colors (Pop & Focus) */
+    --electric-blue: #3B82F6;
+    --neo-teal: #14B8A6;
+    
+    /* Warm Contrast (Energy & Alerts) */
+    --amber-glow: #F59E0B;
+    --rose-ember: #F43F5E;
+    
+    /* Light Mode Theme */
+    --bg-primary: #FFFFFF;
+    --bg-secondary: #F9FAFB;
+    --bg-tertiary: #E5E7EB;
+    
+    --text-primary: #0F172A;
+    --text-secondary: #1E293B;
+    --text-muted: #64748B;
+    --text-inverse: #FFFFFF;
+    
+    --accent-primary: #3B82F6;
+    --accent-secondary: #14B8A6;
+    --accent-hover: #2563EB;
+    
+    --border-color: #CBD5E1;
+    --border-light: #E5E7EB;
+    --shadow-color: rgba(15, 23, 42, 0.1);
+    
+    --success: #14B8A6;
+    --warning: #F59E0B;
+    --error: #F43F5E;
+    --info: #3B82F6;
+}
+
+/* CSS Variables for Dark Mode */
+.dark-mode {
+    --bg-primary: #0F172A;
+    --bg-secondary: #1E293B;
+    --bg-tertiary: #334155;
+    
+    --text-primary: #F9FAFB;
+    --text-secondary: #E5E7EB;
+    --text-muted: #94A3B8;
+    --text-inverse: #0F172A;
+    
+    --accent-primary: #3B82F6;
+    --accent-secondary: #14B8A6;
+    --accent-hover: #60A5FA;
+    
+    --border-color: #334155;
+    --border-light: #1E293B;
+    --shadow-color: rgba(0, 0, 0, 0.4);
+    
+    --success: #14B8A6;
+    --warning: #F59E0B;
+    --error: #F43F5E;
+    --info: #3B82F6;
+}
+
+/* Body and Typography */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+        'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Smooth Transitions */
+* {
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--accent-secondary);
+}
+
+/* Selection */
+::selection {
+    background-color: var(--accent-primary);
+    color: var(--text-inverse);
+}
+
+/* Focus Accessibility */
+*:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}

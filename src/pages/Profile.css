@@ -1,0 +1,239 @@
+/* Profile.css */
+
+.profile-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: 100vh;
+}
+
+.profile-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 40px 20px;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px var(--shadow-color);
+}
+
+.profile-header h1 {
+    font-size: 2.5rem;
+    color: var(--text-inverse);
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(15, 23, 42, 0.2);
+}
+
+.profile-name {
+    font-size: 1.8rem;
+    color: var(--text-inverse);
+    font-weight: 600;
+    opacity: 0.95;
+}
+
+.error-banner {
+    background: var(--error);
+    color: var(--text-inverse);
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 500;
+    box-shadow: 0 4px 12px rgba(244, 63, 94, 0.3);
+}
+
+.profile-card {
+    background: var(--bg-primary);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px var(--shadow-color);
+    padding: 40px;
+    border: 2px solid var(--border-light);
+}
+
+.profile-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.info-item label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.info-item p {
+    font-size: 1.1rem;
+    color: var(--text-primary);
+    font-weight: 500;
+    padding: 12px 16px;
+    background: var(--bg-secondary);
+    border-radius: 8px;
+    border-left: 4px solid var(--accent-primary);
+}
+
+.profile-actions {
+    display: flex;
+    gap: 20px;
+    padding-top: 30px;
+    border-top: 2px solid var(--border-light);
+    flex-wrap: wrap;
+}
+
+.btn-update,
+.btn-delete {
+    flex: 1;
+    min-width: 200px;
+    padding: 16px 32px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+}
+
+.btn-update {
+    background: var(--accent-primary);
+    color: var(--text-inverse);
+}
+
+.btn-update:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+.btn-delete {
+    background: var(--bg-secondary);
+    color: var(--error);
+    border: 2px solid var(--error);
+}
+
+.btn-delete:hover {
+    background: var(--error);
+    color: var(--text-inverse);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(244, 63, 94, 0.4);
+}
+
+/* Loading State */
+.profile-container .loading-spinner {
+    width: 60px;
+    height: 60px;
+    border: 5px solid var(--border-light);
+    border-top: 5px solid var(--accent-primary);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin: 100px auto;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Not Logged In State */
+.profile-header .error-message {
+    color: var(--error);
+    background: var(--bg-primary);
+    padding: 10px 20px;
+    border-radius: 6px;
+    margin-top: 15px;
+    font-weight: 500;
+}
+
+.profile-header .btn-primary {
+    margin-top: 20px;
+    padding: 14px 32px;
+    background: var(--accent-primary);
+    color: var(--text-inverse);
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.profile-header .btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .profile-container {
+        padding: 20px 15px;
+    }
+    
+    .profile-header {
+        padding: 30px 15px;
+    }
+    
+    .profile-header h1 {
+        font-size: 2rem;
+    }
+    
+    .profile-name {
+        font-size: 1.4rem;
+    }
+    
+    .profile-card {
+        padding: 25px 20px;
+    }
+    
+    .profile-info {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .profile-actions {
+        flex-direction: column;
+    }
+    
+    .btn-update,
+    .btn-delete {
+        min-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .profile-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .profile-name {
+        font-size: 1.2rem;
+    }
+    
+    .info-item label {
+        font-size: 0.75rem;
+    }
+    
+    .info-item p {
+        font-size: 1rem;
+        padding: 10px 12px;
+    }
+    
+    .btn-update,
+    .btn-delete {
+        padding: 14px 24px;
+        font-size: 0.9rem;
+    }
+}

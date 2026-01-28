@@ -1,0 +1,77 @@
+/* Navbar.css */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 60px;
+    background-color: var(--bg-primary);
+    box-shadow: 0 2px 8px var(--shadow-color);
+}
+
+nav {
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navLinkDark,
+.navLinkLight {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.navLinkDark:hover,
+.navLinkLight:hover {
+    color: var(--accent-primary);
+}
+
+h1 {
+    cursor: pointer;
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+h1:hover {
+    color: var(--accent-primary);
+}
+
+nav p {
+    margin: 0;
+    padding: 8px 12px;
+    color: var(--text-primary);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 6px;
+}
+
+nav p:hover {
+    background-color: var(--bg-secondary);
+    color: var(--accent-primary);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+    }
+    
+    nav {
+        width: 100%;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+}
